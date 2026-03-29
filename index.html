@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FutureFund Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      text-align: center;
+      padding: 40px;
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 5px;
+    }
+
+    p {
+      margin-bottom: 30px;
+      color: #94a3b8;
+    }
+
+    .container {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 420px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+    }
+
+    select {
+      background: #020617;
+      color: white;
+    }
+
+    button {
+      background: #22c55e;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    .result {
+      margin-top: 20px;
+      text-align: left;
+      background: #020617;
+      padding: 20px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .result h3 {
+      margin-top: 0;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<h1>FutureFund</h1>
+<p>Financing Education by Future Potential, Not Present Wealth</p>
+
+<div class="container">
+
+  <select id="course">
+    <option value="90">Engineering</option>
+    <option value="85">MBA</option>
+    <option value="70">BBA</option>
+    <option value="60">Arts</option>
+  </select>
+
+  <select id="college">
+    <option value="90">Tier 1 College</option>
+    <option value="75">Tier 2 College</option>
+    <option value="60">Tier 3 College</option>
+  </select>
+
+  <select id="location">
+    <option value="90">Metro City</option>
+    <option value="75">Tier 2 City</option>
+    <option value="60">Tier 3 City</option>
+  </select>
+
+  <select id="academics">
+    <option value="90">85% and above</option>
+    <option value="75">70–85%</option>
+    <option value="60">Below 70%</option>
+  </select>
+
+  <select id="work">
+    <option value="85">Has Work Experience</option>
+    <option value="65">No Work Experience</option>
+  </select>
+
+<button onclick="calculate()">Calculate Future Potential</button>
+
+  <div id="output" class="result"></div>
+
+</div>
+
+<script>
+function calculate() {
+  let course = parseFloat(document.getElementById("course").value);
+  let college = parseFloat(document.getElementById("college").value);
+  let location = parseFloat(document.getElementById("location").value);
+  let academics = parseFloat(document.getElementById("academics").value);
+  let work = parseFloat(document.getElementById("work").value);
+
+  let score =
+    0.30 * course +
+    0.25 * college +
+    0.20 * location +
+    0.15 * academics +
+    0.10 * work;
+
+  let salary = 300000 + (score * 15000);
+  let loan = salary * 1.2;
+
+  let risk = "🟢 Low Risk";
+  if (score < 75) risk = "🟡 Medium Risk";
+  if (score < 65) risk = "🔴 High Risk";
+
+  let outputDiv = document.getElementById("output");
+  outputDiv.style.display = "block";
+
+  outputDiv.innerHTML = `
+    <h3>Results</h3>
+    <p><b>Future Potential Score:</b> ${score.toFixed(2)}</p>
+    <p><b>Predicted Salary:</b> ₹${Math.round(salary).toLocaleString()}</p>
+    <p><b>Eligible Loan:</b> ₹${Math.round(loan).toLocaleString()}</p>
+    <p><b>Risk Category:</b> ${risk}</p>
+    <p><b>Repayment Rule:</b> 10% of income (only if income > ₹6,00,000)</p>
+  `;
+}
+</script>
+
+</body>
+</html>
